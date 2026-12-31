@@ -1,0 +1,143 @@
+{
+  "kpis": [
+    70,
+    0.875,
+    41.3,
+    19,
+    80
+  ],
+  "cohorts": [
+    {
+      "cohort": "B2-FT-26-CS-11-NOV",
+      "year_ungraded": 16,
+      "all_time_ungraded": 16,
+      "oldest": 0.2
+    },
+    {
+      "cohort": "B2-26-CS-10-OCT",
+      "year_ungraded": 12,
+      "all_time_ungraded": 12,
+      "oldest": 0.15
+    },
+    {
+      "cohort": "B2-26-CS-6B-JUN",
+      "year_ungraded": 6,
+      "all_time_ungraded": 6,
+      "oldest": 0.075
+    },
+    {
+      "cohort": "B2-26-CS-8B-AUG",
+      "year_ungraded": 6,
+      "all_time_ungraded": 6,
+      "oldest": 0.075
+    },
+    {
+      "cohort": "B3-26-CS-8A-AUG",
+      "year_ungraded": 6,
+      "all_time_ungraded": 6,
+      "oldest": 0.075
+    },
+    {
+      "cohort": "(No Cohort)",
+      "year_ungraded": 2,
+      "all_time_ungraded": 6,
+      "oldest": 0.075
+    },
+    {
+      "cohort": "B2-25-DA-9-SEP",
+      "year_ungraded": 0,
+      "all_time_ungraded": 4,
+      "oldest": 0.05
+    },
+    {
+      "cohort": "B2-26-CS-10B-OCT",
+      "year_ungraded": 3,
+      "all_time_ungraded": 3,
+      "oldest": 0.0375
+    },
+    {
+      "cohort": "B2-26-CS-9-SEP",
+      "year_ungraded": 3,
+      "all_time_ungraded": 3,
+      "oldest": 0.0375
+    },
+    {
+      "cohort": "B2-26-DA-8-AUG",
+      "year_ungraded": 3,
+      "all_time_ungraded": 3,
+      "oldest": 0.0375
+    },
+    {
+      "cohort": "B2-26-CS-5B-MAY",
+      "year_ungraded": 2,
+      "all_time_ungraded": 2,
+      "oldest": 0.025
+    },
+    {
+      "cohort": "B2-26-CS-8C-AUG",
+      "year_ungraded": 2,
+      "all_time_ungraded": 2,
+      "oldest": 0.025
+    },
+    {
+      "cohort": "25-DS-5-MAY",
+      "year_ungraded": 0,
+      "all_time_ungraded": 2,
+      "oldest": 0.025
+    },
+    {
+      "cohort": "26-IT-8-AUG",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "B2-26-CS-3B-MAR",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "B2-26-CS-4A-APR",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "B2-26-CS-7B-JUL",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "B3-26-CS-8B-AUG",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "B3-26-CS-9A-SEP",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "IC-test-cybersecurity-associate",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "Test-Cohort-24Junee",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    },
+    {
+      "cohort": "Test-QA-NOV26",
+      "year_ungraded": 1,
+      "all_time_ungraded": 1,
+      "oldest": 0.0125
+    }
+  ]
+}

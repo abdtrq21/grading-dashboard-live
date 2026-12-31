@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Project Grading Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .value { font-size: 1.7rem; font-weight: 700; margin-top: 6px; color: var(--accent); }
+    .chart-box { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid rgba(148, 163, 184, 0.15); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>Ungraded Projects Dashboard</h1>
+      <div class="sub" id="status-line">Loading snapshot...</div>
+    </div>
+    <button onclick="loadDashboard(true)" style="padding:8px 14px;border-radius:8px;border:0;background:#38bdf8;color:#0f172a;font-weight:600;cursor:pointer;">Refresh Now</button>
+  </div>
+
+  <div class="kpis" id="kpi-grid"></div>
+
+  <div class="chart-box">
+    <canvas id="cohortChart" height="110"></canvas>
+  </div>
+
+  <script>
+    const kpiLabels = [
+      "Current Year Ungraded",
+      "% of Total Pending",
+      "Avg Days Pending",
+      "Unique Cohorts",
+      "All-Time Pending"
+    ];
+    let chartInstance = null;
+
+    async function loadDashboard(animate = true) {
+      const res = await fetch("data/dashboard_snapshot.json?t=" + Date.now(), { cache: "no-store" });
+      const data = await res.json();
+
+      const grid = document.getElementById("kpi-grid");
+      grid.innerHTML = (data.kpis || []).map((val, i) => {
+        const display = i === 1
+          ? (Number(val || 0) * 100).toFixed(1) + "%"
+          : (i === 2 ? Number(val || 0).toFixed(1) : (val ?? 0));
+        return `<div class="card"><div class="label">${kpiLabels[i] || "Metric"}</div><div class="value">${display}</div></div>`;
+      }).join("");
+
+      const labels = (data.cohorts || []).map(c => c.cohort);
+      const yearVals = (data.cohorts || []).map(c => c.year_ungraded);
+      const allVals = (data.cohorts || []).map(c => c.all_time_ungraded);
+
+      const ctx = document.getElementById("cohortChart").getContext("2d");
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = yearVals;
+        chartInstance.data.datasets[1].data = allVals;
+        chartInstance.update(animate ? "active" : "none");
+      } else {
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              { label: "Current Year Ungraded", data: yearVals, backgroundColor: "#38bdf8", borderRadius: 6 },
+              { label: "All-Time Ungraded", data: allVals, backgroundColor: "#818cf8", borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            animation: { duration: 900, easing: "easeOutQuart" },
+            plugins: {
+              legend: { labels: { color: "#e2e8f0" } },
+              title: { display: true, text: "Ungraded Projects by Cohort", color: "#f8fafc", font: { size: 15 } }
+            },
+            scales: {
+              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.1)" } },
+              y: { beginAtZero: true, ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.1)" } }
+            }
+          }
+        });
+      }
+
+      document.getElementById("status-line").textContent =
+        `Live from data/dashboard_snapshot.json • ${labels.length} cohorts • Checked ${new Date().toLocaleTimeString()}`;
+    }
+
+    loadDashboard(true);
+    setInterval(() => loadDashboard(false), 300000); // every 5 min
+  </script>
+</body>
+</html>
