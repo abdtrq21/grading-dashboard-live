@@ -13,29 +13,53 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent2: #818cf8;
+      --border: rgba(148, 163, 184, 0.16);
     }
     * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
     body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-    h1 { margin: 0; font-size: 1.6rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.65rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .btn {
+      padding: 9px 15px; border-radius: 8px; border: 0;
+      background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer;
+    }
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 16px 18px;
-      border: 1px solid rgba(148, 163, 184, 0.15);
+      background: var(--card); border-radius: 12px; padding: 16px 18px;
+      border: 1px solid var(--border);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .label { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
     .value { font-size: 1.7rem; font-weight: 700; margin-top: 6px; color: var(--accent); }
-    .chart-box { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid rgba(148, 163, 184, 0.15); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: var(--card); border-radius: 12px; padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; color: #e2e8f0; }
+    .table-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .search {
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; min-width: 240px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:hover td { background: rgba(56, 189, 248, 0.06); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -44,13 +68,49 @@
       <h1>Ungraded Projects Dashboard</h1>
       <div class="sub" id="status-line">Loading snapshot...</div>
     </div>
-    <button onclick="loadDashboard(true)" style="padding:8px 14px;border-radius:8px;border:0;background:#38bdf8;color:#0f172a;font-weight:600;cursor:pointer;">Refresh Now</button>
+    <button class="btn" onclick="loadDashboard(true)">Refresh Now</button>
   </div>
 
   <div class="kpis" id="kpi-grid"></div>
 
-  <div class="chart-box">
-    <canvas id="cohortChart" height="110"></canvas>
+  <div class="grid-2">
+    <div class="panel">
+      <h2>Submissions by Month</h2>
+      <canvas id="monthChart" height="175"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Backlog Aging Buckets</h2>
+      <canvas id="agingChart" height="175"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Pending by Bootcamp</h2>
+      <canvas id="bootcampChart" height="210"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Pending by Project</h2>
+      <canvas id="projectChart" height="210"></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="table-bar">
+      <h2 style="margin:0;">Ungraded Projects by Cohort</h2>
+      <input class="search" id="cohortSearch" type="text" placeholder="Filter cohort..." oninput="renderCohortTable()" />
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort</th>
+            <th class="num">Year Ungraded</th>
+            <th class="num">All-Time Ungraded</th>
+            <th class="num">% of All-Time</th>
+            <th class="num">Oldest Submission</th>
+          </tr>
+        </thead>
+        <tbody id="cohortBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <script>
@@ -61,61 +121,103 @@
       "Unique Cohorts",
       "All-Time Pending"
     ];
-    let chartInstance = null;
+    const charts = {};
+    let snapshotData = null;
+
+    function upsertChart(key, canvasId, config, animate) {
+      const ctx = document.getElementById(canvasId).getContext("2d");
+      if (charts[key]) {
+        charts[key].data = config.data;
+        charts[key].update(animate ? "active" : "none");
+      } else {
+        charts[key] = new Chart(ctx, config);
+      }
+    }
+
+    function renderCohortTable() {
+      const q = (document.getElementById("cohortSearch").value || "").trim().toLowerCase();
+      const rows = (snapshotData?.cohorts || []).filter(c => !q || c.cohort.toLowerCase().includes(q));
+      const body = document.getElementById("cohortBody");
+      body.innerHTML = rows.map(c => `
+        <tr>
+          <td>${c.cohort}</td>
+          <td class="num">${c.year_ungraded}</td>
+          <td class="num">${c.all_time_ungraded}</td>
+          <td class="num">${(Number(c.pct_all_time || 0) * 100).toFixed(1)}%</td>
+          <td class="num">${c.oldest || "-"}</td>
+        </tr>
+      `).join("");
+    }
 
     async function loadDashboard(animate = true) {
       const res = await fetch("data/dashboard_snapshot.json?t=" + Date.now(), { cache: "no-store" });
       const data = await res.json();
+      snapshotData = data;
 
-      const grid = document.getElementById("kpi-grid");
-      grid.innerHTML = (data.kpis || []).map((val, i) => {
+      document.getElementById("kpi-grid").innerHTML = (data.kpis || []).map((val, i) => {
         const display = i === 1
           ? (Number(val || 0) * 100).toFixed(1) + "%"
           : (i === 2 ? Number(val || 0).toFixed(1) : (val ?? 0));
         return `<div class="card"><div class="label">${kpiLabels[i] || "Metric"}</div><div class="value">${display}</div></div>`;
       }).join("");
 
-      const labels = (data.cohorts || []).map(c => c.cohort);
-      const yearVals = (data.cohorts || []).map(c => c.year_ungraded);
-      const allVals = (data.cohorts || []).map(c => c.all_time_ungraded);
+      const baseOpts = {
+        responsive: true,
+        animation: { duration: 850, easing: "easeOutQuart" },
+        plugins: { legend: { labels: { color: "#e2e8f0" } } }
+      };
 
-      const ctx = document.getElementById("cohortChart").getContext("2d");
-      if (chartInstance) {
-        chartInstance.data.labels = labels;
-        chartInstance.data.datasets[0].data = yearVals;
-        chartInstance.data.datasets[1].data = allVals;
-        chartInstance.update(animate ? "active" : "none");
-      } else {
-        chartInstance = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels,
-            datasets: [
-              { label: "Current Year Ungraded", data: yearVals, backgroundColor: "#38bdf8", borderRadius: 6 },
-              { label: "All-Time Ungraded", data: allVals, backgroundColor: "#818cf8", borderRadius: 6 }
-            ]
-          },
-          options: {
-            responsive: true,
-            animation: { duration: 900, easing: "easeOutQuart" },
-            plugins: {
-              legend: { labels: { color: "#e2e8f0" } },
-              title: { display: true, text: "Ungraded Projects by Cohort", color: "#f8fafc", font: { size: 15 } }
-            },
-            scales: {
-              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.1)" } },
-              y: { beginAtZero: true, ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.1)" } }
-            }
-          }
-        });
-      }
+      const months = data.months || [];
+      upsertChart("month", "monthChart", {
+        type: "bar",
+        data: {
+          labels: months.map(m => m.month),
+          datasets: [{ label: "Submissions", data: months.map(m => m.count), backgroundColor: "#38bdf8", borderRadius: 6 }]
+        },
+        options: { ...baseOpts, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { beginAtZero: true, ticks: { color: "#cbd5e1" } } } }
+      }, animate);
 
+      const aging = data.aging || [];
+      upsertChart("aging", "agingChart", {
+        type: "doughnut",
+        data: {
+          labels: aging.map(a => a.bucket),
+          datasets: [{
+            data: aging.map(a => a.count),
+            backgroundColor: ["#38bdf8", "#818cf8", "#f59e0b", "#ef4444"],
+            borderWidth: 0
+          }]
+        },
+        options: baseOpts
+      }, animate);
+
+      const bootcamps = data.bootcamps || [];
+      upsertChart("bootcamp", "bootcampChart", {
+        type: "bar",
+        data: {
+          labels: bootcamps.map(b => b.name),
+          datasets: [{ label: "Pending", data: bootcamps.map(b => b.count), backgroundColor: "#818cf8", borderRadius: 6 }]
+        },
+        options: { ...baseOpts, indexAxis: "y", scales: { x: { beginAtZero: true, ticks: { color: "#cbd5e1" } }, y: { ticks: { color: "#cbd5e1" } } } }
+      }, animate);
+
+      const projects = data.projects || [];
+      upsertChart("project", "projectChart", {
+        type: "bar",
+        data: {
+          labels: projects.map(p => p.name),
+          datasets: [{ label: "Pending", data: projects.map(p => p.count), backgroundColor: "#22d3ee", borderRadius: 6 }]
+        },
+        options: { ...baseOpts, indexAxis: "y", scales: { x: { beginAtZero: true, ticks: { color: "#cbd5e1" } }, y: { ticks: { color: "#cbd5e1" } } } }
+      }, animate);
+
+      renderCohortTable();
       document.getElementById("status-line").textContent =
-        `Live from data/dashboard_snapshot.json • ${labels.length} cohorts • Checked ${new Date().toLocaleTimeString()}`;
+        `Exported ${data.exported_at || "recently"} • ${(data.cohorts || []).length} cohorts • Checked ${new Date().toLocaleTimeString()}`;
     }
 
     loadDashboard(true);
-    setInterval(() => loadDashboard(false), 300000); // every 5 min
+    setInterval(() => loadDashboard(false), 300000);
   </script>
 </body>
 </html>
