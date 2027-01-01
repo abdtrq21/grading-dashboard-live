@@ -1,286 +1,320 @@
 {
-  "exported_at": "2026-12-31 17:59:18",
+  "exported_at": "2027-01-01 13:40:45",
   "kpis": [
-    70,
-    0.875,
-    41.3,
-    19,
-    80
+    2,
+    0.02439024390243903,
+    0,
+    1,
+    82
   ],
+  "summary": {
+    "reference_year": 2027,
+    "top3_share_pct": 42.7,
+    "total_carryover": 80,
+    "test_ungraded": 10,
+    "delta_vs_last_sync": 2
+  },
   "months": [
     {
-      "month": "May 2026",
+      "month": "Jan 2027",
       "count": 2
-    },
-    {
-      "month": "Jul 2026",
-      "count": 1
-    },
-    {
-      "month": "Aug 2026",
-      "count": 1
-    },
-    {
-      "month": "Sep 2026",
-      "count": 7
-    },
-    {
-      "month": "Oct 2026",
-      "count": 6
-    },
-    {
-      "month": "Nov 2026",
-      "count": 4
-    },
-    {
-      "month": "Dec 2026",
-      "count": 49
     }
   ],
   "bootcamps": [
     {
-      "name": "Cybersecurity Bootcamp",
-      "count": 37
-    },
-    {
-      "name": "Cybersecurity Bootcamp Full Time",
-      "count": 16
+      "name": "Certified SOC Analyst",
+      "count": 1
     },
     {
       "name": "Cybersecurity Immersive Program",
-      "count": 8
-    },
-    {
-      "name": "Certified Cybersecurity Associate",
-      "count": 3
-    },
-    {
-      "name": "Data Analytics and Visualization Bootcamp",
-      "count": 3
-    },
-    {
-      "name": "Certified Cybersecurity Analyst",
-      "count": 1
-    },
-    {
-      "name": "Cybersecurity Career Training Program",
-      "count": 1
-    },
-    {
-      "name": "IT Technician Bootcamp",
       "count": 1
     }
   ],
   "projects": [
     {
-      "name": "Cybersecurity Career Simulation 1",
-      "count": 37
-    },
-    {
-      "name": "Cybersecurity Final Career Simulation new",
-      "count": 8
-    },
-    {
-      "name": "Cybersecurity Career Simulation 2 new",
-      "count": 8
+      "name": "Assessment + Challenge -  Phantom Traces",
+      "count": 1
     },
     {
       "name": "Assessment + Challenge - Portal Incident",
-      "count": 5
-    },
-    {
-      "name": "Assessment + Challenge - Blindspot Breach",
-      "count": 4
-    },
-    {
-      "name": "Data Analytics - Career Simulation 1",
-      "count": 3
-    },
-    {
-      "name": "Challenge - Portal Incident",
-      "count": 2
-    },
-    {
-      "name": "Assessment + Challenge -  Phantom Traces",
-      "count": 2
-    },
-    {
-      "name": "Capstone Project: IT Technician",
       "count": 1
     }
   ],
   "aging": [
     {
       "bucket": "0-7 Days",
-      "count": 10
+      "count": 2
     },
     {
       "bucket": "8-30 Days",
-      "count": 39
+      "count": 0
     },
     {
       "bucket": "31-90 Days",
-      "count": 10
+      "count": 0
     },
     {
       "bucket": "90+ Days",
-      "count": 11
+      "count": 0
     }
   ],
   "cohorts": [
     {
       "cohort": "B2-FT-26-CS-11-NOV",
-      "year_ungraded": 16,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 16,
       "all_time_ungraded": 16,
-      "pct_all_time": 0.2,
-      "oldest": "2026-12-10"
+      "pct_all_time": 0.1951219512195122,
+      "oldest": "2026-12-10",
+      "age_days": 22
     },
     {
       "cohort": "B2-26-CS-10-OCT",
-      "year_ungraded": 12,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 12,
       "all_time_ungraded": 12,
-      "pct_all_time": 0.15,
-      "oldest": "2026-12-07"
-    },
-    {
-      "cohort": "B2-26-CS-6B-JUN",
-      "year_ungraded": 6,
-      "all_time_ungraded": 6,
-      "pct_all_time": 0.075,
-      "oldest": "2026-09-22"
-    },
-    {
-      "cohort": "B2-26-CS-8B-AUG",
-      "year_ungraded": 6,
-      "all_time_ungraded": 6,
-      "pct_all_time": 0.075,
-      "oldest": "2026-10-17"
-    },
-    {
-      "cohort": "B3-26-CS-8A-AUG",
-      "year_ungraded": 6,
-      "all_time_ungraded": 6,
-      "pct_all_time": 0.075,
-      "oldest": "2026-09-23"
+      "pct_all_time": 0.1463414634146341,
+      "oldest": "2026-12-07",
+      "age_days": 25
     },
     {
       "cohort": "(No Cohort)",
-      "year_ungraded": 2,
+      "track": "OTHER",
+      "is_test": true,
+      "year_ungraded": 1,
+      "carryover": 6,
+      "all_time_ungraded": 7,
+      "pct_all_time": 0.08536585365853659,
+      "oldest": "2024-02-10",
+      "age_days": 1056
+    },
+    {
+      "cohort": "B2-26-CS-6B-JUN",
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 6,
       "all_time_ungraded": 6,
-      "pct_all_time": 0.075,
-      "oldest": "2024-02-10"
+      "pct_all_time": 0.07317073170731707,
+      "oldest": "2026-09-22",
+      "age_days": 101
+    },
+    {
+      "cohort": "B2-26-CS-8B-AUG",
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 6,
+      "all_time_ungraded": 6,
+      "pct_all_time": 0.07317073170731707,
+      "oldest": "2026-10-17",
+      "age_days": 76
+    },
+    {
+      "cohort": "B3-26-CS-8A-AUG",
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 6,
+      "all_time_ungraded": 6,
+      "pct_all_time": 0.07317073170731707,
+      "oldest": "2026-09-23",
+      "age_days": 100
     },
     {
       "cohort": "B2-25-DA-9-SEP",
+      "track": "DA",
+      "is_test": false,
       "year_ungraded": 0,
+      "carryover": 4,
       "all_time_ungraded": 4,
-      "pct_all_time": 0.05,
-      "oldest": "2025-10-17"
+      "pct_all_time": 0.04878048780487805,
+      "oldest": "2025-10-17",
+      "age_days": 441
     },
     {
       "cohort": "B2-26-CS-10B-OCT",
-      "year_ungraded": 3,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 3,
       "all_time_ungraded": 3,
-      "pct_all_time": 0.0375,
-      "oldest": "2026-12-10"
+      "pct_all_time": 0.03658536585365853,
+      "oldest": "2026-12-10",
+      "age_days": 22
     },
     {
       "cohort": "B2-26-CS-9-SEP",
-      "year_ungraded": 3,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 3,
       "all_time_ungraded": 3,
-      "pct_all_time": 0.0375,
-      "oldest": "2026-12-13"
+      "pct_all_time": 0.03658536585365853,
+      "oldest": "2026-12-13",
+      "age_days": 19
     },
     {
       "cohort": "B2-26-DA-8-AUG",
-      "year_ungraded": 3,
+      "track": "DA",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 3,
       "all_time_ungraded": 3,
-      "pct_all_time": 0.0375,
-      "oldest": "2026-09-14"
-    },
-    {
-      "cohort": "B2-26-CS-5B-MAY",
-      "year_ungraded": 2,
-      "all_time_ungraded": 2,
-      "pct_all_time": 0.025,
-      "oldest": "2026-09-21"
-    },
-    {
-      "cohort": "B2-26-CS-8C-AUG",
-      "year_ungraded": 2,
-      "all_time_ungraded": 2,
-      "pct_all_time": 0.025,
-      "oldest": "2026-12-27"
+      "pct_all_time": 0.03658536585365853,
+      "oldest": "2026-09-14",
+      "age_days": 109
     },
     {
       "cohort": "25-DS-5-MAY",
+      "track": "DS",
+      "is_test": false,
       "year_ungraded": 0,
+      "carryover": 2,
       "all_time_ungraded": 2,
-      "pct_all_time": 0.025,
-      "oldest": "2025-10-17"
+      "pct_all_time": 0.02439024390243903,
+      "oldest": "2025-10-17",
+      "age_days": 441
+    },
+    {
+      "cohort": "B2-26-CS-5B-MAY",
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 2,
+      "all_time_ungraded": 2,
+      "pct_all_time": 0.02439024390243903,
+      "oldest": "2026-09-21",
+      "age_days": 102
+    },
+    {
+      "cohort": "B2-26-CS-8C-AUG",
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 2,
+      "all_time_ungraded": 2,
+      "pct_all_time": 0.02439024390243903,
+      "oldest": "2026-12-27",
+      "age_days": 5
+    },
+    {
+      "cohort": "B3-26-CS-9B-SEP",
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 1,
+      "carryover": 0,
+      "all_time_ungraded": 1,
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2027-01-01",
+      "age_days": 0
     },
     {
       "cohort": "26-IT-8-AUG",
-      "year_ungraded": 1,
+      "track": "IT",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-12-30"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-12-30",
+      "age_days": 2
     },
     {
       "cohort": "B2-26-CS-3B-MAR",
-      "year_ungraded": 1,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-07-09"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-07-09",
+      "age_days": 176
     },
     {
       "cohort": "B2-26-CS-4A-APR",
-      "year_ungraded": 1,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-08-17"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-08-17",
+      "age_days": 137
     },
     {
       "cohort": "B2-26-CS-7B-JUL",
-      "year_ungraded": 1,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-09-22"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-09-22",
+      "age_days": 101
     },
     {
       "cohort": "B3-26-CS-8B-AUG",
-      "year_ungraded": 1,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-11-09"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-11-09",
+      "age_days": 53
     },
     {
       "cohort": "B3-26-CS-9A-SEP",
-      "year_ungraded": 1,
+      "track": "CS",
+      "is_test": false,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-12-03"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-12-03",
+      "age_days": 29
     },
     {
       "cohort": "IC-test-cybersecurity-associate",
-      "year_ungraded": 1,
+      "track": "CS",
+      "is_test": true,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-05-06"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-05-06",
+      "age_days": 240
     },
     {
       "cohort": "Test-Cohort-24Junee",
-      "year_ungraded": 1,
+      "track": "OTHER",
+      "is_test": true,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-11-17"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-11-17",
+      "age_days": 45
     },
     {
       "cohort": "Test-QA-NOV26",
-      "year_ungraded": 1,
+      "track": "QA",
+      "is_test": true,
+      "year_ungraded": 0,
+      "carryover": 1,
       "all_time_ungraded": 1,
-      "pct_all_time": 0.0125,
-      "oldest": "2026-12-01"
+      "pct_all_time": 0.01219512195121951,
+      "oldest": "2026-12-01",
+      "age_days": 31
     }
-  ]
+  ],
+  "matrix": {
+    "projects": [],
+    "rows": []
+  }
 }
