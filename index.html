@@ -1,4 +1,6 @@
-﻿@'
+﻿Set-Location "C:\Users\Abdullah\project-tracker\project-tracker"
+
+@'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,55 +21,97 @@
       --danger: #ef4444;
       --ok: #34d399;
       --border: rgba(148, 163, 184, 0.16);
+      --glow: rgba(56, 189, 248, 0.22);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
     * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+
     body {
-      margin: 0; padding: 24px; min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
       background:
         radial-gradient(900px 500px at 10% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
         radial-gradient(800px 500px at 90% 0%, rgba(129, 140, 248, 0.14), transparent 60%),
         var(--bg);
       color: var(--text);
+      overflow-x: hidden;
     }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes rowEnter {
+      from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .motion-ready .animate-enter {
+      opacity: 0;
+      animation: panelEnter 640ms var(--ease-out) forwards;
+      animation-delay: var(--stagger, 0ms);
+      will-change: transform, opacity;
+    }
+
     .top {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
       margin-bottom: 18px; padding: 18px 22px; border-radius: 16px;
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.85));
       border: 1px solid var(--border);
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
     }
+
     h1 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -0.02em; }
     .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
     .btn {
-      padding: 10px 15px; border-radius: 10px; border: 0;
+      padding: 10px 15px; border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
       background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #061021; font-weight: 700; cursor: pointer;
+      transition: transform 200ms var(--ease-spring), filter 200ms ease;
     }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn:active { transform: scale(0.98); }
+
     .chip {
       padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
       background: rgba(15, 23, 42, 0.72); color: var(--muted);
       font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: transform 180ms var(--ease-spring), border-color 180ms ease, color 180ms ease;
     }
+    .chip:hover { transform: translateY(-1px); color: var(--text); }
     .chip[aria-pressed="true"] {
       background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: var(--text);
     }
+
     .kpis, .insights {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px; margin-bottom: 18px;
     }
+
     .card {
       background: var(--card); border-radius: 14px; padding: 15px 18px; border: 1px solid var(--border);
-      transition: transform 240ms var(--ease-spring), border-color 200ms ease;
+      backdrop-filter: blur(10px);
+      transition: transform 240ms var(--ease-spring), border-color 200ms ease, box-shadow 240ms ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 16px 32px -18px var(--glow); }
     .label { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
     .value { font-size: 1.65rem; font-weight: 750; margin-top: 6px; font-variant-numeric: tabular-nums; }
     .hint { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+    .meter { margin-top: 10px; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .meter > span { display: block; height: 100%; width: var(--pct, 0%); border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 850ms var(--ease-out); }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
     .panel { background: var(--card); border-radius: 16px; padding: 18px 20px; border: 1px solid var(--border); margin-bottom: 18px; }
     .panel h2 { margin: 0 0 12px; font-size: 1.04rem; color: #e2e8f0; }
+    .canvas-wrap { position: relative; min-height: 220px; }
+
     .table-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .search, select {
       background: rgba(7, 13, 26, 0.85); color: var(--text); border: 1px solid var(--border);
@@ -80,26 +124,43 @@
     th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { color: var(--accent); }
+    .motion-ready tbody tr.row-anim { animation: rowEnter 380ms var(--ease-out) both; }
     tr:hover td { background: rgba(56, 189, 248, 0.06); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-      background: rgba(129, 140, 248, 0.18); color: #c7d2fe;
-    }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #c7d2fe; }
     .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
     .badge-danger { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
     .hidden { display: none; }
+
+    #motion-tooltip {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 50;
+      opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97);
+      transition: opacity 170ms var(--ease-out), transform 190ms var(--ease-out);
+      background: rgba(10, 17, 34, 0.95); border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 10px; padding: 10px 12px; min-width: 150px; font-size: 0.84rem;
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75);
+    }
+    #motion-tooltip.visible { opacity: 1; }
+    .tt-title { font-weight: 700; color: #f8fafc; margin-bottom: 5px; }
+    .tt-row { display: flex; align-items: center; gap: 8px; color: #cbd5e1; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .tt-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, tbody tr.row-anim { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .card, .btn, .chip, .meter > span, #motion-tooltip { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="top">
+  <div class="top animate-enter" style="--stagger:0ms;">
     <div>
       <h1>Ungraded Projects Dashboard</h1>
       <div class="sub" id="status-line">Loading snapshot...</div>
     </div>
     <div class="controls">
       <button class="chip" id="hideTestBtn" type="button" aria-pressed="false" onclick="toggleHideTest()">Hide Test / (No Cohort)</button>
-      <div class="controls" id="aging-filters"></div>
+      <div class="controls" id="aging-filters" role="group" aria-label="Filter by aging bucket"></div>
       <button class="btn" type="button" onclick="loadDashboard(true)">Refresh Now</button>
     </div>
   </div>
@@ -108,17 +169,20 @@
   <div class="insights" id="insight-grid"></div>
 
   <div class="grid-2">
-    <div class="panel"><h2>Submissions by Month</h2><canvas id="monthChart" height="190"></canvas></div>
-    <div class="panel"><h2>Backlog Aging Buckets</h2><canvas id="agingChart" height="190"></canvas></div>
-    <div class="panel"><h2>Pending by Bootcamp</h2><canvas id="bootcampChart" height="225"></canvas></div>
-    <div class="panel"><h2>Pending by Project</h2><canvas id="projectChart" height="225"></canvas></div>
+    <div class="panel animate-enter" style="--stagger:110ms;"><h2>Submissions by Month</h2><div class="canvas-wrap"><canvas id="monthChart" height="190"></canvas></div></div>
+    <div class="panel animate-enter" style="--stagger:170ms;"><h2>Backlog Aging Buckets</h2><div class="canvas-wrap"><canvas id="agingChart" height="190"></canvas></div></div>
+    <div class="panel animate-enter" style="--stagger:230ms;"><h2>Pending by Bootcamp</h2><div class="canvas-wrap"><canvas id="bootcampChart" height="225"></canvas></div></div>
+    <div class="panel animate-enter" style="--stagger:290ms;"><h2>Pending by Project</h2><div class="canvas-wrap"><canvas id="projectChart" height="225"></canvas></div></div>
   </div>
 
-  <div class="panel">
+  <div class="panel hidden" id="trend-section"><h2>Submission Velocity (Line)</h2><div class="canvas-wrap"><canvas id="trendChart" height="140"></canvas></div></div>
+  <div class="panel hidden" id="gantt-section"><h2>Cohort Grading Timeline (Gantt)</h2><div class="canvas-wrap"><canvas id="ganttChart" height="180"></canvas></div></div>
+
+  <div class="panel animate-enter" style="--stagger:340ms;">
     <div class="table-bar">
       <h2 style="margin:0;">Ungraded Projects by Cohort</h2>
       <div class="controls">
-        <select id="trackFilter" onchange="renderCohortTable()">
+        <select id="trackFilter" onchange="renderCohortTable(true)">
           <option value="ALL">All Tracks</option>
           <option value="CS">CS</option>
           <option value="DA">DA</option>
@@ -127,7 +191,7 @@
           <option value="QA">QA</option>
           <option value="OTHER">OTHER</option>
         </select>
-        <input class="search" id="cohortSearch" type="search" placeholder="Filter cohort..." oninput="renderCohortTable()" />
+        <input class="search" id="cohortSearch" type="search" placeholder="Filter cohort..." oninput="renderCohortTable(true)" />
       </div>
     </div>
     <div class="table-wrap">
@@ -159,10 +223,13 @@
     </div>
   </div>
 
+  <div id="motion-tooltip" role="tooltip"></div>
+
   <script>
-    const kpiLabels = [
-      "Current Year Ungraded", "% of Total Pending", "Avg Days Pending", "Unique Cohorts", "All-Time Pending"
-    ];
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReducedMotion) document.documentElement.classList.add("motion-ready");
+
+    const kpiLabels = ["Current Year Ungraded", "% of Total Pending", "Avg Days Pending", "Unique Cohorts", "All-Time Pending"];
     const charts = {};
     let snapshotData = null;
     let hideTest = false;
@@ -170,42 +237,146 @@
     let sortKey = "all_time_ungraded";
     let sortDir = -1;
 
+    const doughnutCenterPlugin = {
+      id: "doughnutCenterMetric",
+      afterDraw(chart, _, opts) {
+        if (chart.config.type !== "doughnut") return;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta?.data?.length) return;
+        const { x, y } = meta.data[0];
+        const total = (chart.data.datasets[0]?.data || []).reduce((a, b) => a + Number(b || 0), 0);
+        const { ctx } = chart;
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 11px 'Segoe UI', system-ui, sans-serif";
+        ctx.fillText(opts?.label || "BACKLOG", x, y - 11);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "750 22px 'Segoe UI', system-ui, sans-serif";
+        ctx.fillText(String(Math.round(total)), x, y + 12);
+        ctx.restore();
+      }
+    };
+
+    function externalTooltipHandler(context) {
+      const el = document.getElementById("motion-tooltip");
+      const { chart, tooltip } = context;
+      if (tooltip.opacity === 0) {
+        el.classList.remove("visible");
+        el.style.transform = "translate3d(0, 8px, 0) scale(0.97)";
+        return;
+      }
+      const title = tooltip.title?.[0] || "";
+      const items = (tooltip.dataPoints || []).map(pt => {
+        const color = pt.dataset.backgroundColor?.[pt.dataIndex] || pt.dataset.borderColor || "#38bdf8";
+        const val = pt.parsed?.x ?? pt.parsed?.y ?? pt.parsed ?? 0;
+        return `<div class="tt-row"><span class="tt-dot" style="background:${color}"></span><span>${pt.dataset.label || pt.label}: <strong>${val}</strong></span></div>`;
+      }).join("");
+      el.innerHTML = `<div class="tt-title">${title}</div>${items}`;
+      el.classList.add("visible");
+      const rect = chart.canvas.getBoundingClientRect();
+      const tipRect = el.getBoundingClientRect();
+      let left = rect.left + tooltip.caretX + 14;
+      let top = rect.top + tooltip.caretY - tipRect.height / 2;
+      if (left + tipRect.width > window.innerWidth - 12) left = rect.left + tooltip.caretX - tipRect.width - 14;
+      if (top < 12) top = 12;
+      if (top + tipRect.height > window.innerHeight - 12) top = window.innerHeight - tipRect.height - 12;
+      el.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0) scale(1)`;
+    }
+
+    function animateNumber(el, target, formatter, duration = 720) {
+      const end = Number(target || 0);
+      if (prefersReducedMotion) { el.textContent = formatter(end); return; }
+      const start = Number(el.dataset.numVal || 0);
+      const t0 = performance.now();
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        el.textContent = formatter(start + (end - start) * ease(p));
+        if (p < 1) requestAnimationFrame(step);
+        else { el.dataset.numVal = String(end); el.textContent = formatter(end); }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function matchesAgingBucket(ageDays, bucket) {
+      if (!bucket || typeof ageDays !== "number") return true;
+      const b = bucket.toLowerCase();
+      if (b.includes("0-7")) return ageDays <= 7;
+      if (b.includes("8-30")) return ageDays >= 8 && ageDays <= 30;
+      if (b.includes("31-90")) return ageDays >= 31 && ageDays <= 90;
+      if (b.includes("90+")) return ageDays > 90;
+      return true;
+    }
+
     function toggleHideTest() {
       hideTest = !hideTest;
-      const btn = document.getElementById("hideTestBtn");
-      btn.setAttribute("aria-pressed", String(hideTest));
-      renderCohortTable();
+      document.getElementById("hideTestBtn").setAttribute("aria-pressed", String(hideTest));
+      renderCohortTable(true);
       renderMatrix();
     }
 
     function setSort(key) {
       if (sortKey === key) sortDir *= -1;
-      else { sortKey = key; sortDir = key === "cohort" || key === "track" ? 1 : -1; }
-      renderCohortTable();
+      else { sortKey = key; sortDir = (key === "cohort" || key === "track") ? 1 : -1; }
+      renderCohortTable(true);
     }
 
-    function renderInsights(summary) {
-      const s = summary || {};
+    function renderKpis(kpis) {
+      const grid = document.getElementById("kpi-grid");
+      const vals = (kpis || []).map(v => Number(v || 0));
+      const maxVal = Math.max(...vals.filter((_, i) => i !== 1), 1);
+      if (!grid.children.length) {
+        grid.innerHTML = kpiLabels.map((label, i) => `
+          <div class="card"><div class="label">${label}</div><div class="value" style="color:#38bdf8" data-num-val="0">0</div><div class="meter"><span style="--pct:0%"></span></div></div>
+        `).join("");
+      }
+      vals.forEach((val, i) => {
+        const card = grid.children[i];
+        if (!card) return;
+        const fmt = i === 1 ? n => `${(n * 100).toFixed(1)}%` : (i === 2 ? n => n.toFixed(1) : n => String(Math.round(n)));
+        animateNumber(card.querySelector(".value"), val, fmt);
+        const pct = i === 1 ? Math.min(100, val * 100) : Math.min(100, (val / maxVal) * 100);
+        requestAnimationFrame(() => { card.querySelector(".meter > span").style.setProperty("--pct", `${pct.toFixed(1)}%`); });
+      });
+    }
+
+    function renderInsights(data) {
+      const cohorts = data.cohorts || [];
+      const s = data.summary || {};
+      const totalAll = cohorts.reduce((a, c) => a + Number(c.all_time_ungraded || 0), 0) || 1;
+      const top3 = cohorts.map(c => Number(c.all_time_ungraded || 0)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+      const top3Share = s.top3_share_pct ?? Number(((top3 / totalAll) * 100).toFixed(1));
+      const carryover = s.total_carryover ?? cohorts.reduce((a, c) => a + Math.max(0, Number(c.all_time_ungraded || 0) - Number(c.year_ungraded || 0)), 0);
+      const testCount = s.test_ungraded ?? cohorts.filter(c => c.is_test || /^(test|ic-test|\(no cohort\))/i.test(c.cohort)).reduce((a, c) => a + Number(c.all_time_ungraded || 0), 0);
       const delta = s.delta_vs_last_sync;
-      const deltaText = delta === null || delta === undefined
-        ? "Baseline"
-        : (delta > 0 ? `+${delta} new` : `${delta} net`);
+      const deltaText = delta === null || delta === undefined ? "Baseline" : (delta > 0 ? `+${delta} new` : `${delta} net`);
       const deltaColor = delta === null || delta === undefined ? "#cbd5e1" : (delta <= 0 ? "#34d399" : "#f59e0b");
 
       document.getElementById("insight-grid").innerHTML = `
-        <div class="card"><div class="label">Top-3 Cohort Share</div><div class="value" style="color:#38bdf8">${s.top3_share_pct ?? 0}%</div><div class="hint">Pareto grading leverage</div></div>
-        <div class="card"><div class="label">Legacy Carryover</div><div class="value" style="color:#f59e0b">${s.total_carryover ?? 0}</div><div class="hint">Pre-${s.reference_year ?? "current"} pending items</div></div>
-        <div class="card"><div class="label">Test / Unassigned</div><div class="value" style="color:#f87171">${s.test_ungraded ?? 0}</div><div class="hint">Hygiene / QA cleanup</div></div>
+        <div class="card"><div class="label">Top-3 Cohort Share</div><div class="value" style="color:#38bdf8">${top3Share}%</div><div class="hint">Pareto grading leverage</div></div>
+        <div class="card"><div class="label">Legacy Carryover</div><div class="value" style="color:#f59e0b">${carryover}</div><div class="hint">Pre-${s.reference_year ?? "current"} pending items</div></div>
+        <div class="card"><div class="label">Test / Unassigned</div><div class="value" style="color:#f87171">${testCount}</div><div class="hint">Hygiene / QA cleanup</div></div>
         <div class="card"><div class="label">Delta vs Last Sync</div><div class="value" style="color:${deltaColor}">${deltaText}</div><div class="hint">Snapshot burn-down check</div></div>
       `;
     }
 
-    function renderCohortTable() {
+    function renderCohortTable(animateRows = false) {
       const q = (document.getElementById("cohortSearch").value || "").trim().toLowerCase();
       const track = document.getElementById("trackFilter").value;
       const rows = (snapshotData?.cohorts || [])
+        .map(c => {
+          const isTest = c.is_test ?? /^(test|ic-test|\(no cohort\))/i.test(c.cohort);
+          const yr = Number(c.year_ungraded || 0);
+          const all = Number(c.all_time_ungraded || 0);
+          const carryover = c.carryover ?? Math.max(0, all - yr);
+          const trackVal = c.track || (c.cohort.includes("-DA-") ? "DA" : c.cohort.includes("-DS-") ? "DS" : c.cohort.includes("-IT-") ? "IT" : c.cohort.includes("-CS-") ? "CS" : "OTHER");
+          return { ...c, is_test: isTest, carryover, track: trackVal };
+        })
         .filter(c => (!hideTest || !c.is_test))
         .filter(c => track === "ALL" || c.track === track)
+        .filter(c => matchesAgingBucket(c.age_days, activeAgingBucket))
         .filter(c => !q || c.cohort.toLowerCase().includes(q))
         .sort((a, b) => {
           const av = a[sortKey] ?? "";
@@ -214,11 +385,11 @@
           return String(av).localeCompare(String(bv)) * sortDir;
         });
 
-      document.getElementById("cohortBody").innerHTML = rows.map(c => {
-        const age = c.age_days ?? "-";
+      document.getElementById("cohortBody").innerHTML = rows.map((c, idx) => {
+        const age = typeof c.age_days === "number" ? c.age_days : "-";
         const badgeClass = typeof age === "number" && age >= 120 ? "badge badge-danger" : (typeof age === "number" && age >= 60 ? "badge badge-warn" : "badge");
         return `
-          <tr>
+          <tr class="${animateRows && !prefersReducedMotion ? "row-anim" : ""}" style="animation-delay:${Math.min(idx * 20, 320)}ms;">
             <td>${c.cohort}${c.is_test ? ' <span class="badge badge-warn">TEST/HYGIENE</span>' : ""}</td>
             <td>${c.track}</td>
             <td class="num">${c.year_ungraded}</td>
@@ -235,19 +406,24 @@
     function renderMatrix() {
       const matrix = snapshotData?.matrix;
       const panel = document.getElementById("matrixPanel");
-      if (!matrix?.projects?.length || !matrix?.rows?.length) {
-        panel.classList.add("hidden");
-        return;
-      }
+      if (!matrix?.projects?.length || !matrix?.rows?.length) { panel.classList.add("hidden"); return; }
       panel.classList.remove("hidden");
       const projs = matrix.projects;
-      const rows = matrix.rows.filter(r => !hideTest || !snapshotData.cohorts.find(c => c.cohort === r.cohort)?.is_test);
+      const rows = matrix.rows.filter(r => {
+        const meta = snapshotData.cohorts.find(c => c.cohort === r.cohort);
+        if (hideTest && meta?.is_test) return false;
+        return matchesAgingBucket(meta?.age_days, activeAgingBucket);
+      });
+      document.getElementById("matrixHead").innerHTML = `<tr><th>Cohort</th>${projs.map(p => `<th class="num">${p}</th>`).join("")}</tr>`;
+      document.getElementById("matrixBody").innerHTML = rows.map(r => `<tr><td>${r.cohort}</td>${projs.map(p => `<td class="num">${r.counts[p] || 0}</td>`).join("")}</tr>`).join("");
+    }
 
-      document.getElementById("matrixHead").innerHTML =
-        `<tr><th>Cohort</th>${projs.map(p => `<th class="num">${p}</th>`).join("")}</tr>`;
-      document.getElementById("matrixBody").innerHTML = rows.map(r =>
-        `<tr><td>${r.cohort}</td>${projs.map(p => `<td class="num">${r.counts[p] || 0}</td>`).join("")}</tr>`
-      ).join("");
+    function renderAgingChips(aging) {
+      const wrap = document.getElementById("aging-filters");
+      wrap.innerHTML = (aging || []).map(a => {
+        const pressed = activeAgingBucket === a.bucket;
+        return `<button class="chip" type="button" data-bucket="${encodeURIComponent(a.bucket)}" aria-pressed="${pressed}">${a.bucket}</button>`;
+      }).join("");
     }
 
     function upsertChart(key, id, cfg, animate) {
@@ -255,24 +431,10 @@
       if (charts[key]) {
         charts[key].data = cfg.data;
         charts[key].options = cfg.options;
-        charts[key].update(animate ? "active" : "none");
+        charts[key].update(prefersReducedMotion || !animate ? "none" : "active");
       } else {
         charts[key] = new Chart(ctx, cfg);
       }
-    }
-
-    function renderAgingChips(aging) {
-      const wrap = document.getElementById("aging-filters");
-      wrap.innerHTML = (aging || []).map(a => {
-        const pressed = activeAgingBucket === a.bucket;
-        return `<button class="chip" type="button" aria-pressed="${pressed}" onclick="toggleAging('${a.bucket.replace(/'/g, "\\'")}')">${a.bucket}</button>`;
-      }).join("");
-    }
-
-    function toggleAging(bucket) {
-      activeAgingBucket = activeAgingBucket === bucket ? null : bucket;
-      renderAgingChips(snapshotData?.aging || []);
-      if (charts.aging) charts.aging.update("active");
     }
 
     async function loadDashboard(animate = true) {
@@ -280,58 +442,91 @@
       const data = await res.json();
       snapshotData = data;
 
-      document.getElementById("kpi-grid").innerHTML = (data.kpis || []).map((val, i) => {
-        const display = i === 1 ? (Number(val || 0) * 100).toFixed(1) + "%" : (i === 2 ? Number(val || 0).toFixed(1) : (val ?? 0));
-        return `<div class="card"><div class="label">${kpiLabels[i] || "Metric"}</div><div class="value" style="color:#38bdf8">${display}</div></div>`;
-      }).join("");
-
-      renderInsights(data.summary);
+      renderKpis(data.kpis);
+      renderInsights(data);
       renderAgingChips(data.aging || []);
 
-      const opts = { responsive: true, animation: { duration: animate ? 850 : 250, easing: "easeOutQuart" }, plugins: { legend: { labels: { color: "#cbd5e1" } } } };
+      const dur = prefersReducedMotion ? 0 : (animate ? 860 : 260);
+      const stagger = ctx => (ctx.type === "data" && ctx.mode === "default" && !prefersReducedMotion ? ctx.dataIndex * 40 : 0);
+      const base = {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        animation: { duration: dur, easing: "easeOutQuart" },
+        plugins: { legend: { labels: { color: "#cbd5e1", usePointStyle: true, boxWidth: 8 } }, tooltip: { enabled: false, external: externalTooltipHandler }, doughnutCenterMetric: { label: activeAgingBucket || "PENDING" } }
+      };
+
       const months = data.months || [];
       upsertChart("month", "monthChart", {
         type: "bar",
         data: { labels: months.map(m => m.month), datasets: [{ label: "Submissions", data: months.map(m => m.count), backgroundColor: "#38bdf8", borderRadius: 7 }] },
-        options: opts
+        options: { ...base, animations: { y: { from: 220, duration: dur, easing: "easeOutQuart", delay: stagger } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { beginAtZero: true, ticks: { color: "#94a3b8" } } } }
       }, animate);
 
       const aging = data.aging || [];
       const palette = ["#38bdf8", "#818cf8", "#f59e0b", "#ef4444"];
       upsertChart("aging", "agingChart", {
         type: "doughnut",
-        data: {
-          labels: aging.map(a => a.bucket),
-          datasets: [{
-            data: aging.map(a => a.count),
-            backgroundColor: aging.map((a, i) => activeAgingBucket && activeAgingBucket !== a.bucket ? "rgba(148,163,184,0.2)" : palette[i % palette.length]),
-            hoverOffset: 10
-          }]
-        },
-        options: { ...opts, cutout: "64%" }
+        data: { labels: aging.map(a => a.bucket), datasets: [{ label: "Backlog", data: aging.map(a => a.count), backgroundColor: aging.map((a, i) => activeAgingBucket && activeAgingBucket !== a.bucket ? "rgba(148,163,184,0.22)" : palette[i % palette.length]), hoverOffset: prefersReducedMotion ? 0 : 12, borderWidth: 2, borderColor: "#0d1629" }] },
+        options: {
+          ...base, cutout: "66%", rotation: -90,
+          scales: { x: { display: false }, y: { display: false } },
+          onClick: (_, els) => {
+            if (!els.length) return;
+            const b = aging[els[0].index]?.bucket;
+            if (!b) return;
+            activeAgingBucket = activeAgingBucket === b ? null : b;
+            loadDashboard(false);
+          }
+        }
       }, animate);
 
       const bootcamps = data.bootcamps || [];
       upsertChart("bootcamp", "bootcampChart", {
         type: "bar",
         data: { labels: bootcamps.map(b => b.name), datasets: [{ label: "Pending", data: bootcamps.map(b => b.count), backgroundColor: "#818cf8", borderRadius: 7 }] },
-        options: { ...opts, indexAxis: "y" }
+        options: { ...base, indexAxis: "y", animations: { x: { from: 0, duration: dur, easing: "easeOutQuart", delay: stagger } }, scales: { x: { beginAtZero: true, ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#cbd5e1" } } } }
       }, animate);
 
       const projects = data.projects || [];
       upsertChart("project", "projectChart", {
         type: "bar",
         data: { labels: projects.map(p => p.name), datasets: [{ label: "Pending", data: projects.map(p => p.count), backgroundColor: "#22d3ee", borderRadius: 7 }] },
-        options: { ...opts, indexAxis: "y" }
+        options: { ...base, indexAxis: "y", animations: { x: { from: 0, duration: dur, easing: "easeOutQuart", delay: stagger } }, scales: { x: { beginAtZero: true, ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#cbd5e1" } } } }
       }, animate);
 
-      renderCohortTable();
-      renderMatrix();
+      if (Array.isArray(data.trend) && data.trend.length) {
+        document.getElementById("trend-section").classList.remove("hidden");
+        upsertChart("trend", "trendChart", {
+          type: "line",
+          data: { labels: data.trend.map(t => t.label), datasets: [{ label: "Submissions", data: data.trend.map(t => t.value), borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.22)", tension: 0.38, fill: true }] },
+          options: { ...base, animations: { tension: { duration: dur, from: 0.8, to: 0.38 } } }
+        }, animate);
+      }
 
+      if (Array.isArray(data.tasks) && data.tasks.length) {
+        document.getElementById("gantt-section").classList.remove("hidden");
+        upsertChart("gantt", "ganttChart", {
+          type: "bar",
+          data: { labels: data.tasks.map(t => t.label), datasets: [{ label: "Window", data: data.tasks.map(t => [t.start, t.end]), backgroundColor: "#818cf8", borderRadius: 6 }] },
+          options: { ...base, indexAxis: "y" }
+        }, animate);
+      }
+
+      renderCohortTable(animate);
+      renderMatrix();
       document.getElementById("status-line").textContent =
         `Exported ${data.exported_at || "recently"} • ${(data.cohorts || []).length} cohorts • Checked ${new Date().toLocaleTimeString()}`;
     }
 
+    document.getElementById("aging-filters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-bucket]");
+      if (!btn) return;
+      const b = decodeURIComponent(btn.dataset.bucket);
+      activeAgingBucket = activeAgingBucket === b ? null : b;
+      loadDashboard(false);
+    });
+
+    Chart.register(doughnutCenterPlugin);
     loadDashboard(true);
     setInterval(() => loadDashboard(false), 300000);
   </script>
